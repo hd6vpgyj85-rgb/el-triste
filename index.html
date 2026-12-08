@@ -8,7 +8,7 @@
 <title>EL TRISTE — Joyero personal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js');</script>
 <style>
   :root{
@@ -31,7 +31,7 @@
   ::-webkit-scrollbar-track{background:var(--ink);}
   ::-webkit-scrollbar-thumb{background:linear-gradient(var(--gold),#5a4628);border-radius:9px;border:2px solid var(--ink);}
   body{
-    background:var(--ink);
+    background:url("assets/noise.png") var(--ink);
     color:var(--cream);
     font-family:'Jost',sans-serif;
     font-weight:300;
@@ -39,15 +39,6 @@
     font-variant-numeric:lining-nums;
     -webkit-font-smoothing:antialiased;
     overflow-x:hidden;
-  }
-  body::after{
-    content:'';
-    position:fixed;
-    inset:0;
-    pointer-events:none;
-    z-index:9999;
-    opacity:.05;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   img{display:block;max-width:100%;}
   a{color:inherit;text-decoration:none;}
@@ -66,6 +57,7 @@
     color:transparent;
     animation:shimmer 9s linear infinite;
   }
+  .off,.off *{animation-play-state:paused !important;}
   @keyframes shimmer{to{background-position:-200% 0;}}
 
   .eyebrow{
@@ -166,15 +158,13 @@
     height:1px;
     background:linear-gradient(90deg,var(--gold),#f5e6c2);
     transform-origin:left;
-    transform:scaleX(var(--p,0));
+    transform:scaleX(0);
     opacity:0;
     transition:opacity .4s;
   }
   .header.scrolled .progress{opacity:1;}
   .header.scrolled{
     background:rgba(11,10,9,.95);
-    -webkit-backdrop-filter:blur(14px);
-    backdrop-filter:blur(14px);
     border-color:var(--line);
   }
   .header-inner{
@@ -322,7 +312,7 @@
   .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:24px 34px;margin-top:40px;}
 
   .hero-visual{position:relative;padding-bottom:14%;max-width:560px;width:100%;margin-inline:auto;}
-  .arch-main{position:relative;width:72%;margin-left:auto;aspect-ratio:3/4.1;transform:translate3d(0,var(--py1,0px),0);}
+  .arch-main{position:relative;width:72%;margin-left:auto;aspect-ratio:3/4.1;will-change:transform;}
   .arch-outline{
     position:absolute;
     inset:0;
@@ -352,7 +342,7 @@
     border:6px solid var(--ink);
     box-shadow:0 30px 60px rgba(0,0,0,.55);
     background:var(--ink-3);
-    transform:translate3d(0,var(--py2,0px),0);
+    will-change:transform;
   }
   .arch-small img{width:100%;height:100%;object-fit:cover;}
   .badge{
@@ -361,9 +351,8 @@
     width:clamp(96px,26vw,128px);
     aspect-ratio:1;
     z-index:2;
-    transform:translate3d(0,var(--py3,0px),0);
   }
-  .badge svg{width:100%;height:100%;animation:spin 26s linear infinite;}
+  .badge svg{width:100%;height:100%;animation:spin 26s linear infinite;will-change:transform;}
   .badge text{font-family:'Cinzel',serif;font-size:9.6px;letter-spacing:3.1px;fill:var(--champagne);}
   .badge-core{
     position:absolute;
@@ -386,9 +375,7 @@
     gap:14px;
     padding:12px 16px 12px 12px;
     text-align:left;
-    background:rgba(17,16,14,.8);
-    -webkit-backdrop-filter:blur(10px);
-    backdrop-filter:blur(10px);
+    background:rgba(17,16,14,.94);
     border:1px solid var(--line);
     border-radius:18px;
     transition:border-color .4s;
@@ -402,8 +389,8 @@
   .hero-tag strong{display:block;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:19px;line-height:1.2;}
   .hero-tag span{font-size:12px;color:var(--champagne);}
 
-  .marquee{overflow:hidden;border-block:1px solid var(--line);background:var(--ink-2);padding:20px 0;}
-  .marquee-track{display:flex;width:max-content;animation:marquee 40s linear infinite;}
+  .marquee{overflow:hidden;border-block:1px solid var(--line);background:url("assets/noise.png") var(--ink-2);padding:20px 0;}
+  .marquee-track{display:flex;width:max-content;animation:marquee 40s linear infinite;will-change:transform;}
   .marquee:hover .marquee-track{animation-play-state:paused;}
   .marquee-item{
     display:flex;
@@ -503,12 +490,11 @@
   .piece-img img{
     width:100%;height:100%;
     object-fit:cover;
-    filter:saturate(.9);
-    transition:transform 1.4s var(--ease),filter .6s;
+    transition:transform 1.4s var(--ease);
   }
   .piece-tag,.piece-add{display:none;}
   .piece-img img{opacity:0;}
-  .piece-img img.ok{opacity:1;transition:opacity .9s var(--ease),transform 1.4s var(--ease),filter .6s;}
+  .piece-img img.ok{opacity:1;transition:opacity .9s var(--ease),transform 1.4s var(--ease);}
   .piece-img::before{
     content:'';
     position:absolute;
@@ -541,7 +527,7 @@
     .piece:hover .piece-arch,.piece:focus-visible .piece-arch{border-color:var(--champagne);}
     .piece-img{aspect-ratio:3/4;border-radius:var(--arch);}
     .piece-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(11,10,9,.6),transparent 40%);pointer-events:none;}
-    .piece:hover .piece-img img{transform:scale(1.07);filter:saturate(1.05);}
+    .piece:hover .piece-img img{transform:scale(1.07);}
     .piece-tag{display:block;}
     .piece-add{display:grid;}
     .piece-meta{padding:20px 4px 0;gap:3px;}
@@ -600,7 +586,7 @@
   }
   .grid-note p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:24px;color:var(--cream);}
 
-  .alt-sec{background:var(--ink-2);border-block:1px solid var(--line);}
+  .alt-sec{background:url("assets/noise.png") var(--ink-2);border-block:1px solid var(--line);}
 
   /* EL JOYERO */
   .about{display:grid;gap:72px;align-items:center;}
@@ -687,6 +673,7 @@
     filter:drop-shadow(0 8px 18px rgba(0,0,0,.6)) drop-shadow(0 0 14px rgba(255,255,255,.12));
     transform-origin:50% -12%;
     animation:swing 5s ease-in-out infinite;
+    will-change:transform;
   }
   .pendant.pop{animation:pop .6s var(--ease),swing 5s ease-in-out .6s infinite;}
   @keyframes swing{0%,100%{transform:translateX(-50%) rotate(-2.5deg);}50%{transform:translateX(-50%) rotate(2.5deg);}}
@@ -977,9 +964,7 @@
     place-items:center;
     width:40px;height:40px;
     border-radius:50%;
-    background:rgba(11,10,9,.7);
-    -webkit-backdrop-filter:blur(8px);
-    backdrop-filter:blur(8px);
+    background:rgba(11,10,9,.82);
     border:1px solid var(--line-strong);
     color:var(--champagne);
     pointer-events:none;
@@ -1260,7 +1245,7 @@
       <div class="hero-visual reveal d2">
         <div class="arch-main">
           <div class="arch-outline"></div>
-          <div class="arch-img" data-zoom><img src="assets/products/collar-clover.jpg" alt="Collar Clover en tono dorado y plateado" width="750" height="1000"></div>
+          <div class="arch-img" data-zoom><img src="assets/products/collar-clover.jpg" alt="Collar Clover en tono dorado y plateado" width="750" height="1000" fetchpriority="high" decoding="async"></div>
         </div>
         <div class="arch-small" data-zoom><img src="assets/products/aretes-solitario.jpg" alt="Broqueles solitario de circonia" width="750" height="1000"></div>
         <div class="badge" aria-hidden="true">
@@ -2103,13 +2088,19 @@ if (window.matchMedia("(hover: hover) and (pointer: fine)").matches && !reduceMo
     cursor.classList.toggle("hover", !view && !!t.closest("a, button, .opt, .letter, .tone, .lb-img"));
   });
   document.documentElement.addEventListener("mouseleave", () => cursor.classList.add("hide"));
+  let following = false;
   const follow = () => {
     cx += (mx - cx) * .22;
     cy += (my - cy) * .22;
     cursor.style.transform = `translate3d(${cx.toFixed(1)}px,${cy.toFixed(1)}px,0)`;
-    requestAnimationFrame(follow);
+    if (Math.abs(mx - cx) > .3 || Math.abs(my - cy) > .3) requestAnimationFrame(follow);
+    else following = false;
   };
-  requestAnimationFrame(follow);
+  window.addEventListener("pointermove", e => {
+    if (e.pointerType !== "mouse" || following) return;
+    following = true;
+    requestAnimationFrame(follow);
+  }, {passive: true});
 }
 
 const baseTitle = document.title;
@@ -2120,21 +2111,39 @@ document.addEventListener("visibilitychange", () => {
 $("#year").textContent = new Date().getFullYear();
 
 const progress = $("#progress");
-const heroVisual = $(".hero-visual");
+const archMain = $(".arch-main");
+const archSmall = $(".arch-small");
+const heroBadge = $(".badge");
 let scrollTick = false;
+let scrolled = null;
+let scrollMax = 1;
+let viewH = window.innerHeight;
+
+function measure() {
+  viewH = window.innerHeight;
+  scrollMax = Math.max(1, document.documentElement.scrollHeight - viewH);
+}
 
 function paintScroll() {
   scrollTick = false;
   const y = window.scrollY;
-  header.classList.toggle("scrolled", y > 20);
-  const max = document.documentElement.scrollHeight - window.innerHeight;
-  progress.style.setProperty("--p", max > 0 ? Math.min(1, y / max).toFixed(4) : 0);
-  if (!reduceMotion && y < window.innerHeight * 1.4) {
-    heroVisual.style.setProperty("--py1", (y * -0.05).toFixed(1) + "px");
-    heroVisual.style.setProperty("--py2", (y * 0.09).toFixed(1) + "px");
-    heroVisual.style.setProperty("--py3", (y * -0.14).toFixed(1) + "px");
+  const isScrolled = y > 20;
+  if (isScrolled !== scrolled) {
+    scrolled = isScrolled;
+    header.classList.toggle("scrolled", isScrolled);
+  }
+  progress.style.transform = `scaleX(${Math.min(1, y / scrollMax).toFixed(4)})`;
+  if (!reduceMotion && y < viewH * 1.4) {
+    archMain.style.transform = `translate3d(0,${(y * -0.05).toFixed(1)}px,0)`;
+    archSmall.style.transform = `translate3d(0,${(y * 0.09).toFixed(1)}px,0)`;
+    heroBadge.style.transform = `translate3d(0,${(y * -0.14).toFixed(1)}px,0)`;
   }
 }
+
+measure();
+window.addEventListener("resize", () => { measure(); onScroll(); }, {passive: true});
+window.addEventListener("load", measure);
+if ("ResizeObserver" in window) new ResizeObserver(measure).observe(document.body);
 
 function onScroll() {
   if (scrollTick) return;
@@ -2158,6 +2167,13 @@ function startReveals() {
   } else {
     $$(".reveal").forEach(el => el.classList.add("in"));
   }
+}
+
+if ("IntersectionObserver" in window) {
+  const animIO = new IntersectionObserver(entries => {
+    entries.forEach(en => en.target.classList.toggle("off", !en.isIntersecting));
+  }, {rootMargin: "120px 0px"});
+  $$("main > section, .footer").forEach(el => animIO.observe(el));
 }
 
 let loadedOnce = false;
