@@ -405,6 +405,40 @@
   }
   .story-img img{width:100%;height:100%;object-fit:cover;}
 
+  .story-mark{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:18px;
+    background:
+      radial-gradient(ellipse at 50% 40%, rgba(205,164,94,0.1) 0%, transparent 65%),
+      linear-gradient(160deg,#141414 0%,#0a0a0a 100%);
+    position:relative;
+  }
+  .story-mark::before{
+    content:'';
+    position:absolute;
+    inset:16px;
+    border:1px solid var(--border);
+  }
+  .story-mark-text{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:700;
+    font-size:clamp(46px,7vw,72px);
+    line-height:1.05;
+    letter-spacing:0.08em;
+    text-align:center;
+    color:var(--text);
+  }
+  .story-mark-text span{color:var(--gold);}
+  .story-mark-sub{
+    font-size:12px;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    color:var(--text-dim);
+  }
+
   .story-text .section-eyebrow{text-align:left;}
   .story-text h2{font-size:clamp(30px,4vw,46px);margin-bottom:22px;}
   .story-text p{color:var(--text-dim);line-height:1.85;margin-bottom:18px;font-size:15.5px;}
@@ -692,7 +726,7 @@
   <a href="#contacto" class="menu-link">Contacto</a>
   <div class="mobile-contact">
     Cd. Juárez &amp; El Paso · Envíos MX / USA
-    <a href="https://wa.me/525500000000" target="_blank">WhatsApp directo</a>
+    <a href="https://wa.me/525500000000" target="_blank" class="wa-link">WhatsApp directo</a>
   </div>
 </div>
 
@@ -741,8 +775,9 @@
 
 <section class="story" id="nosotros">
   <div class="wrap story-grid">
-    <div class="story-img">
-      <img src="assets/products/el-triste-box.jpg" alt="Joyero El Triste">
+    <div class="story-img story-mark">
+      <div class="story-mark-text">EL<br><span>TRISTE</span></div>
+      <div class="story-mark-sub">Joyería de autor</div>
     </div>
     <div class="story-text">
       <div class="section-eyebrow">Nuestra historia</div>
@@ -815,7 +850,7 @@
     <h2>¿Buscas una pieza personalizada?</h2>
     <p>Escríbenos por WhatsApp o Instagram y te armamos un diseño único: iniciales, grabados o tamaños a tu medida.</p>
     <div class="hero-actions">
-      <a href="https://wa.me/525500000000" target="_blank" class="btn">Escribir por WhatsApp</a>
+      <a href="https://wa.me/525500000000" target="_blank" class="btn wa-link">Escribir por WhatsApp</a>
       <a href="https://instagram.com/eltristejoyas" target="_blank" class="btn btn-outline">@eltristejoyas</a>
     </div>
   </div>
@@ -831,7 +866,7 @@
           <a href="https://instagram.com/eltristejoyas" target="_blank" aria-label="Instagram">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1"/></svg>
           </a>
-          <a href="https://wa.me/525500000000" target="_blank" aria-label="WhatsApp">
+          <a href="https://wa.me/525500000000" target="_blank" aria-label="WhatsApp" class="wa-link">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2z"/><path d="M8.5 8.5c.2 3.5 3.3 6.6 6.8 6.8.7 0 1.6-1 1.8-1.9l-2.6-1.2-.8.9a6 6 0 0 1-2.9-2.9l.9-.8-1.2-2.6c-.9.2-2 1.1-2 1.7z"/></svg>
           </a>
         </div>
@@ -851,7 +886,7 @@
       </div>
       <div class="footer-col">
         <h4>Contacto</h4>
-        <a href="https://wa.me/525500000000" target="_blank">WhatsApp</a>
+        <a href="https://wa.me/525500000000" target="_blank" class="wa-link">WhatsApp</a>
         <a href="https://instagram.com/eltristejoyas" target="_blank">Instagram</a>
         <a href="#">Cd. Juárez / El Paso</a>
       </div>
@@ -889,7 +924,15 @@
 <div class="toast" id="toast"></div>
 
 <script>
+const WHATSAPP_NUMBER = "525500000000";
 const USD_RATE = 18.5;
+
+document.querySelectorAll('.wa-link').forEach(a => {
+  a.href = `https://wa.me/${WHATSAPP_NUMBER}`;
+});
+document.getElementById('waFloat').addEventListener('click', () => {
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}`, '_blank');
+});
 
 const PRODUCTS = [
   {id:1,name:"Cadena San Judas Clásica",cat:"cadenas",material:"Latón bañado en oro 18k",price:850,img:"assets/products/collar-cruz.png",desc:"Cadena figaro con dije de San Judas Tadeo, circonias talla brillante engastadas a mano. Resistente al agua y al sudor.",specs:{"Material":"Latón bañado en oro","Piedra":"Circonia AAA","Largo":"55 cm","Envío":"MX y USA"},tag:"Más vendido"},
@@ -999,7 +1042,7 @@ function openModal(id){
   document.getElementById('modalClose').addEventListener('click', closeModal);
   box.querySelector('[data-add]').addEventListener('click', () => { addToCart(p.id); closeModal(); });
   box.querySelector('[data-wa]').addEventListener('click', () => {
-    window.open(`https://wa.me/525500000000?text=${encodeURIComponent('Hola! Me interesa: ' + p.name + ' (' + money(p.price) + ')')}`, '_blank');
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hola! Me interesa: ' + p.name + ' (' + money(p.price) + ')')}`, '_blank');
   });
 }
 
@@ -1107,7 +1150,7 @@ document.getElementById('checkoutBtn').addEventListener('click', () => {
     return sum + p.price * item.qty;
   }, 0);
   const msg = `Hola! Quiero pedir:\n\n${lines}\n\nTotal: ${money(total)}`;
-  window.open(`https://wa.me/525500000000?text=${encodeURIComponent(msg)}`, '_blank');
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
 });
 
 const mobileMenu = document.getElementById('mobileMenu');
